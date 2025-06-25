@@ -1,10 +1,11 @@
 import json
-
+from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth.models import User
-from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 
 
 class SignUpView(APIView):
@@ -13,7 +14,7 @@ class SignUpView(APIView):
         name = data.get("name")
         username = data.get("username")
         password = data.get("password")
-        print(name, username, password)
+
         if not username or not password:
             return Response({"error": "Missing credentials"}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -31,7 +32,6 @@ class SignInView(APIView):
         data = json.loads(list(request.data.keys())[0])
         username = data.get("username")
         password = data.get("password")
-        print(username, password)
 
         user = authenticate(request=request,username=username, password=password)
         if user is not None:
@@ -44,3 +44,65 @@ class SignOutView(APIView):
     def get(self, request):
         logout(request)
         return Response({"message": "User logged out"}, status=status.HTTP_200_OK)
+
+
+
+class ProfileView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        profile = request.user.profile
+        return Response({
+            "fullName": profile.fullname,
+            "phone": profile.phone_number,
+            "email": profile.email,
+            "avatar": {
+                "src": request.build_absolute_uri(profile.avatar.url),
+                "alt": "avatar"
+            } if profile.avatar else None
+        })
+
+    def post(self, request):
+        profile = request.user.profile
+        profile.fullname = request.data.get("fullName", profile.fullname)
+        profile.phone_number = request.data.get("phone", profile.phone_number)
+        profile.email = request.data.get("email", profile.email)
+        profile.save()
+        return Response({
+            "fullName": profile.fullname,
+            "phone": profile.phone_number,
+            "email": profile.email,
+            "avatar": {
+                "src": request.build_absolute_uri(profile.avatar.url),
+                "alt": "avatar"
+            } if profile.avatar else None
+        })
+
+class AvatarUpdateView(APIView):
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        profile = request.user.profile
+        if 'avatar' in request.FILES:
+            profile.avatar = request.FILES['avatar']
+            profile.save()
+            return Response({"message": "Avatar updated"})
+        return Response({"error": "No avatar provided"}, status=400)
+
+class PasswordChangeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        data = request.data
+        current = data.get("currentPassword")
+        new = data.get("newPassword")
+
+        if not request.user.check_password(current):
+            return Response({"error": "Current password is incorrect"}, status=400)
+
+        request.user.set_password(new)
+        request.user.save()
+        update_session_auth_hash(request, request.user)
+
+        return Response({"message": "Password changed successfully"})
