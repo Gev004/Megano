@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>
+    {% block title %}
+      Base Title
+    {% endblock %}
+  </title>
+</head>
+<body>
+  {% block body %}
+  <h1>Create Product</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <h3>Tags</h3>
+    {{ tag_formset.management_form }}
+    {% for form in tag_formset %}
+      {{ form.as_p }}
+    {% endfor %}
+
+    <h3>Images</h3>
+    {{ image_formset.management_form }}
+    {% for form in image_formset %}
+      {{ form.as_p }}
+    {% endfor %}
+
+    <button type="submit">Create</button>
+  </form>
+  {% endblock %}
+</body>
+</html>
