@@ -1,5 +1,14 @@
 from django.urls import path
-from .views import SignUpView, SignInView, SignOutView, ProfileView, AvatarUpdateView, PasswordChangeView, ProductCreateView , ProductView ,ProductReviewView
+from .views import (
+SignUpView,
+SignInView,
+SignOutView,
+ProfileView,
+AvatarUpdateView,
+PasswordChangeView,
+ProductCreateView,
+ProductView ,
+ProductReviewView)
 
 app_name = "api"
 
