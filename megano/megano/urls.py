@@ -24,6 +24,8 @@ urlpatterns = [
     path("", include("frontend.urls")),
     path("api/", include("accounts.urls")),
     path("api/", include("products.urls")),
+    path("api/", include("catalog.urls")),
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

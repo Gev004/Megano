@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'frontend',
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
+    'catalog.apps.CatalogConfig',
     'rest_framework',
 ]
 

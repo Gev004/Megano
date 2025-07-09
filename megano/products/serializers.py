@@ -11,7 +11,7 @@ class ImageSerializer(serializers.ModelSerializer):
 class TagSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tag
-        fields = ['name']
+        fields = ['id','name']
 
 
 class SpecificationSerializer(serializers.ModelSerializer):
@@ -40,3 +40,13 @@ class ProductSerializer(serializers.ModelSerializer):
             'freeDelivery', 'images', 'tags',
             'specifications', 'reviews', 'rating'
         ]
+
+class SaleProductSerializer(serializers.ModelSerializer):
+    salePrice = serializers.FloatField(source='sale_price')
+    dateFrom = serializers.DateField(source='sale_date_from')
+    dateTo = serializers.DateField(source='sale_date_to')
+    images = ImageSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Product
+        fields = ['id', 'price', 'salePrice', 'dateFrom', 'dateTo', 'title', 'images']
