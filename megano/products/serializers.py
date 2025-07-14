@@ -50,3 +50,21 @@ class SaleProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = ['id', 'price', 'salePrice', 'dateFrom', 'dateTo', 'title', 'images']
+
+
+class ProductCatalogSerializer(serializers.ModelSerializer):
+    images = ImageSerializer(many=True, read_only=True)
+    tags = TagSerializer(many=True, read_only=True)
+    freeDelivery = serializers.BooleanField(source='free_delivery')
+    reviews = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Product
+        fields = [
+            'id', 'category', 'price', 'count', 'date', 'title',
+            'description', 'freeDelivery', 'images', 'tags',
+            'reviews', 'rating'
+        ]
+
+    def get_reviews(self, obj):
+        return obj.reviews.count()
