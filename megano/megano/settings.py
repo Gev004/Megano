@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
     'catalog.apps.CatalogConfig',
+    'basket.apps.BasketConfig',
     'rest_framework',
 ]
 
