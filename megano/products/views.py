@@ -9,7 +9,6 @@ from .models import Product, Review, Tag
 # Create your views here.
 
 class ProductView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
         product = get_object_or_404(
@@ -23,7 +22,6 @@ class ProductView(APIView):
 
 
 class ProductReviewView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
         product = get_object_or_404(Product,pk=pk)

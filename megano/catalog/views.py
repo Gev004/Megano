@@ -10,7 +10,6 @@ from products.serializers import ProductSerializer, SaleProductSerializer, Produ
 
 
 class TagView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         category_id = request.query_params.get('category')
@@ -24,7 +23,6 @@ class TagView(APIView):
 
 
 class BannerView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         banner = Product.objects.prefetch_related(
@@ -35,7 +33,6 @@ class BannerView(APIView):
         return Response(serializer.data)
 
 class SaleProductView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         current_page = int(request.GET.get("currentPage", 1))
@@ -58,7 +55,6 @@ class SaleProductView(APIView):
         })
 
 class CategoriesView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         products = Product.objects.prefetch_related('images')
@@ -94,7 +90,6 @@ class CategoriesView(APIView):
 
 
 class CatalogView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         data = request.query_params
@@ -136,7 +131,6 @@ class CatalogView(APIView):
 
 
 class PopularProductCatalogView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         products = Product.objects.prefetch_related(
@@ -148,7 +142,6 @@ class PopularProductCatalogView(APIView):
 
 
 class LimitedProductCatalogView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         products = Product.objects.prefetch_related(
